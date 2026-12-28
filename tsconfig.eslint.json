@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@kertas-folio/engine-types": ["packages/engine-types/src/index.ts"],
+      "@kertas-folio/engine": ["packages/engine/src/index.ts"],
+      "@kertas-folio/content": ["packages/content/src/index.ts"],
+      "@kertas-folio/content-tools": ["packages/content-tools/src/index.ts"]
+    }
+  },
+  "include": []
+}
