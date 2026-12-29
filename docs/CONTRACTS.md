@@ -349,3 +349,11 @@ penyebut nol pada pembentuk merupakan input tidak valid. `div(a, b)` mengembalik
 `bigint`, sedangkan `toDecimalString(r, digits)` membulatkan setengah menjauhi nol.
 `serialize` mengubah BigInt menjadi string desimal dalam bentuk JSON-aman dan
 `revive`/`reviveExact` mengembalikannya ke BigInt dengan normalisasi Rational.
+
+Parser angka publik tersedia dari `@kertas-folio/engine`:
+`parseNumber(text, style)` mengembalikan Rational eksak, teks `readout` untuk
+konfirmasi interpretasi, dan `notice` opsional untuk input ambigu. Kegagalan
+mengembalikan `ValidationIssue` pada lapisan `L1`. `parseList(text)` memisahkan
+daftar menjadi token teks; setiap token dapat diproses dengan `parseNumber`.
+Keduanya menormalisasi minus Unicode dan digit Arab-Indic, serta menerapkan
+batas 60 digit dan 500 item.
