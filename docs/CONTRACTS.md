@@ -357,3 +357,12 @@ mengembalikan `ValidationIssue` pada lapisan `L1`. `parseList(text)` memisahkan
 daftar menjadi token teks; setiap token dapat diproses dengan `parseNumber`.
 Keduanya menormalisasi minus Unicode dan digit Arab-Indic, serta menerapkan
 batas 60 digit dan 500 item.
+
+Pembulatan dan format numerik juga diekspor dari `@kertas-folio/engine`:
+`roundRat(r, decimals, mode)` menerima jumlah desimal negatif maupun positif,
+dengan `down` menuju nol dan `up` menjauhi nol; `roundSig(r, n)` memakai
+`half-up`. `toScientific(r, digits)` menganggap `digits` sebagai banyak angka
+penting dan mengembalikan mantissa teks serta eksponen `bigint`.
+`formatNumber` menerima `{ style, decimals, sci }`; `formatRupiah` membulatkan
+ke rupiah utuh dan `formatPercent` memformat nilai rasio sebagai persen. Format
+ID/Intl dibuat manual dan tidak bergantung locale peramban.
