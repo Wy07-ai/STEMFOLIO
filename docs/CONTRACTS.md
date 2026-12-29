@@ -340,3 +340,12 @@ export type SolveResult =
   | { kind: "success"; note: NoteDocument; meta: SolveMeta }
   | { kind: "failure"; issues: ValidationIssue[] };
 ```
+
+`@kertas-folio/engine` mengekspos operasi Rational pada `src/numeric/rational.ts`.
+`rat(n, d?)` selalu menghasilkan pecahan tereduksi dengan penyebut positif;
+penyebut nol pada pembentuk merupakan input tidak valid. `div(a, b)` mengembalikan
+`Result<Rat, DivisionByZeroError>` sehingga pembagian dengan nol dilaporkan sebagai
+`{ ok: false, error: { code: "DIVISION_BY_ZERO" } }`. `floor` dan `ceil` menghasilkan
+`bigint`, sedangkan `toDecimalString(r, digits)` membulatkan setengah menjauhi nol.
+`serialize` mengubah BigInt menjadi string desimal dalam bentuk JSON-aman dan
+`revive`/`reviveExact` mengembalikannya ke BigInt dengan normalisasi Rational.
