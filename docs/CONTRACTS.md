@@ -366,3 +366,11 @@ penting dan mengembalikan mantissa teks serta eksponen `bigint`.
 `formatNumber` menerima `{ style, decimals, sci }`; `formatRupiah` membulatkan
 ke rupiah utuh dan `formatPercent` memformat nilai rasio sebagai persen. Format
 ID/Intl dibuat manual dan tidak bergantung locale peramban.
+
+Bentuk akar tersedia melalui `sqrtInt`, `sqrtRat`, `addSurd`, `mulSurd`,
+`scale`, `simplify`, `toTex`, dan `toDecimal`. Hasil eksak mengikuti bentuk
+`ExactValue` dengan suku berkoefisien Rational dan radikan square-free.
+`sqrtInt`/operasi penyederhanaan mengembalikan `{ kind: "decimal-fallback",
+reason: "radicand-too-large", radicand }` bila radikan melewati `10^15`;
+gunakan jalur aproksimasi desimal pada kondisi tersebut. TeX dibuat dengan tag
+`String.raw` lokal, dan pendekatan desimal memakai akar kuadrat integer BigInt.
