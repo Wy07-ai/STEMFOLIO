@@ -1,4 +1,4 @@
-import type { ExactValue, Rat } from "@kertas-folio/engine-types";
+import type { ExactValue, Rat } from "@mipafolio/engine-types";
 import { add, mul, rat, toDecimalString } from "./rational.js";
 
 export type Surd = Extract<ExactValue, { kind: "surd" }>;

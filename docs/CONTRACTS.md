@@ -1,6 +1,6 @@
 # Kontrak publik
 
-`@kertas-folio/engine-types` berisi deklarasi tipe bersama saja. Paket tidak menyediakan
+`@mipafolio/engine-types` berisi deklarasi tipe bersama saja. Paket tidak menyediakan
 implementasi atau nilai runtime. Seluruh varian objek menggunakan `kind` sebagai discriminator.
 
 ```ts
@@ -341,7 +341,7 @@ export type SolveResult =
   | { kind: "failure"; issues: ValidationIssue[] };
 ```
 
-`@kertas-folio/engine` mengekspos operasi Rational pada `src/numeric/rational.ts`.
+`@mipafolio/engine` mengekspos operasi Rational pada `src/numeric/rational.ts`.
 `rat(n, d?)` selalu menghasilkan pecahan tereduksi dengan penyebut positif;
 penyebut nol pada pembentuk merupakan input tidak valid. `div(a, b)` mengembalikan
 `Result<Rat, DivisionByZeroError>` sehingga pembagian dengan nol dilaporkan sebagai
@@ -350,7 +350,7 @@ penyebut nol pada pembentuk merupakan input tidak valid. `div(a, b)` mengembalik
 `serialize` mengubah BigInt menjadi string desimal dalam bentuk JSON-aman dan
 `revive`/`reviveExact` mengembalikannya ke BigInt dengan normalisasi Rational.
 
-Parser angka publik tersedia dari `@kertas-folio/engine`:
+Parser angka publik tersedia dari `@mipafolio/engine`:
 `parseNumber(text, style)` mengembalikan Rational eksak, teks `readout` untuk
 konfirmasi interpretasi, dan `notice` opsional untuk input ambigu. Kegagalan
 mengembalikan `ValidationIssue` pada lapisan `L1`. `parseList(text)` memisahkan
@@ -358,7 +358,7 @@ daftar menjadi token teks; setiap token dapat diproses dengan `parseNumber`.
 Keduanya menormalisasi minus Unicode dan digit Arab-Indic, serta menerapkan
 batas 60 digit dan 500 item.
 
-Pembulatan dan format numerik juga diekspor dari `@kertas-folio/engine`:
+Pembulatan dan format numerik juga diekspor dari `@mipafolio/engine`:
 `roundRat(r, decimals, mode)` menerima jumlah desimal negatif maupun positif,
 dengan `down` menuju nol dan `up` menjauhi nol; `roundSig(r, n)` memakai
 `half-up`. `toScientific(r, digits)` menganggap `digits` sebagai banyak angka
@@ -374,3 +374,27 @@ Bentuk akar tersedia melalui `sqrtInt`, `sqrtRat`, `addSurd`, `mulSurd`,
 reason: "radicand-too-large", radicand }` bila radikan melewati `10^15`;
 gunakan jalur aproksimasi desimal pada kondisi tersebut. TeX dibuat dengan tag
 `String.raw` lokal, dan pendekatan desimal memakai akar kuadrat integer BigInt.
+
+## Tambahan fondasi UI (sementara sebelum P-008 sampai P-015)
+
+### packages/engine
+
+```ts
+displayNumber(value: Rat, style: NumberStyle, decimals?: number): { text: string; approx: boolean }
+evaluate(source: string, ans?: Rat | null): { ok: true; value: Rat } | { ok: false; code: CalcErrorCode }
+UNIT_CATEGORIES: readonly UnitCategory[]
+findUnit(categoryId: string, unitId: string): UnitDef | undefined
+convert(value: Rat, from: UnitDef, to: UnitDef): Rat
+// Sementara, diganti solve():
+solveVolumeBakDemo(inputs: Record<string, RawInput>, options: SolveOptions): SolveResult
+// Satuan dikirim sebagai input bernama `<key>.unit`.
+```
+
+### packages/content
+
+```ts
+JENJANG: readonly Jenjang[]
+muatModul(jenjang: JenjangId, kelas: Kelas, mapel: MapelId): Promise<ModulMapel>
+skemaSkenario // Zod, pemeriksaan minimum
+tex`...`      // String.raw
+```

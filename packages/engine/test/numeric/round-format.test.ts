@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { RoundingMode, Rat } from "@kertas-folio/engine-types";
+import type { RoundingMode, Rat } from "@mipafolio/engine-types";
 import {
   formatNumber,
   formatPercent,

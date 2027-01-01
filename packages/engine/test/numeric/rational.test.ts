@@ -1,5 +1,5 @@
 import fc from "fast-check";
-import type { ExactValue } from "@kertas-folio/engine-types";
+import type { ExactValue } from "@mipafolio/engine-types";
 import { describe, expect, it } from "vitest";
 import {
   abs,

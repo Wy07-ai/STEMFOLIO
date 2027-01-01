@@ -44,6 +44,13 @@ const boundaryPolicies = [
     from: { element: { type: "web" } },
     allow: { to: { element: { types: ["engine", "content"] } } },
   },
+  {
+    from: { element: { type: "web" } },
+    allow: {
+      to: { element: { type: "engine-types" } },
+      dependency: { kind: "type" },
+    },
+  },
 ];
 
 const deterministicRestrictions = [
@@ -63,6 +70,7 @@ export default [
   {
     ignores: [
       "**/dist/**",
+      "**/dist-preview/**",
       "**/node_modules/**",
       "**/coverage/**",
       "**/test/fixtures/**",

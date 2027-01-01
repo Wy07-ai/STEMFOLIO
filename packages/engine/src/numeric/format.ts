@@ -1,4 +1,4 @@
-import type { NumberStyle, Rat } from "@kertas-folio/engine-types";
+import type { NumberStyle, Rat } from "@mipafolio/engine-types";
 import { mul, rat, toDecimalString } from "./rational.js";
 import { roundRat, roundSig } from "./round.js";
 

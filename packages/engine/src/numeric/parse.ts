@@ -2,7 +2,7 @@ import type {
   NumberStyle,
   Rat,
   ValidationIssue,
-} from "@kertas-folio/engine-types";
+} from "@mipafolio/engine-types";
 import { rat } from "./rational.js";
 
 export type ParseNumberResult =

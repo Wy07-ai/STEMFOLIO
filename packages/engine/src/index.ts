@@ -3,3 +3,7 @@ export * from "./numeric/parse.js";
 export * from "./numeric/round.js";
 export * from "./numeric/format.js";
 export * from "./numeric/surd.js";
+export * from "./numeric/display.js";
+export * from "./calc/calculator-core.js";
+export * from "./units/convert.js";
+export * from "./demo/volume-bak.js";

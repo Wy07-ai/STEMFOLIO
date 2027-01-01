@@ -1,19 +1,19 @@
 {
-  "name": "@kertas-folio/content-tools",
+  "name": "@mipafolio/content-tools",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./dist/index.js"
+    ".": "./src/index.ts"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@kertas-folio/content": "workspace:*",
+    "@mipafolio/content": "workspace:*",
     "zod": "^3.25.67"
   }
 }

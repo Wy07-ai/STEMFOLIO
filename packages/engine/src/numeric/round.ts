@@ -1,4 +1,4 @@
-import type { RoundingMode, Rat } from "@kertas-folio/engine-types";
+import type { RoundingMode, Rat } from "@mipafolio/engine-types";
 import { rat } from "./rational.js";
 
 const MAX_DECIMAL_PLACES = 10_000;

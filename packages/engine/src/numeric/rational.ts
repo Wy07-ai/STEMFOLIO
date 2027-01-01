@@ -1,4 +1,4 @@
-import type { ExactValue, Rat as RatContract } from "@kertas-folio/engine-types";
+import type { ExactValue, Rat as RatContract } from "@mipafolio/engine-types";
 
 export type Rat = RatContract;
 
